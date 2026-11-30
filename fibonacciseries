@@ -1,0 +1,31 @@
+class Fibonacci:
+    def memoization(self,n,dp):
+        if n <= 1:
+            return n
+
+        if n in dp:
+            return dp[n]
+
+        dp[n]=self.memoization(n-1,dp) + self.memoization(n-2,dp)
+        return dp[n]
+
+    #Tabulation (Bottom-Up)
+    def tabulation(self,n):
+        dp = [0]*(n+1)
+
+        if n >= 1:
+            dp[1] = 1
+
+        for i in range(2, n+1):
+            dp[i] = dp[i-1] + dp[i-2]
+        return dp[n]
+
+#Main Program
+n = int(input("Enter the value of n: "))
+
+obj = Fibonacci()
+
+dp = {}
+
+print("Using Memoization: ", obj.memoization(n,dp))
+print("Using Tabulation: ",obj.tabulation(n))
